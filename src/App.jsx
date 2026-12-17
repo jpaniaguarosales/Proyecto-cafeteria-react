@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import heroImg from "./assets/hero.png";
 import reactLogo from "./assets/react.svg";
 import viteLogo from "./assets/vite.svg";
@@ -7,18 +7,11 @@ import "./App.css";
 function Cabecera({ nombre }) {
   return (
     <header>
-      <h1>{nombre}</h1>;
+      <h1>{nombre}</h1>
     </header>
   );
 }
 
-const productos = [
-  { id: 1, nombre: "Café solo", precio: 1.2, descripcion: "Un café solo." },
-  { id: 2, nombre: "Cortado", precio: 1.4, descripcion: "Un cortado." },
-  { id: 3, nombre: "Té", precio: 1.5, descripcion: "Un té." },
-  { id: 4, nombre: "Tostada", precio: 2, descripcion: "El avocado-toast de toda la vida." },
-  { id: 5, nombre: "Zumo de naranja", precio: 2.2, descripcion: "Vitaminas a precio desorbitado." },
-];
 
 function Oferta() {
   const [visible, setVisible] = useState(false);
@@ -95,6 +88,32 @@ function App() {
   const [pedido, setPedido] = useState([]);
   const [cliente, setCliente] = useState("");
 
+  // Para cargar la carta
+  const [productos, setProductos] = useState([]);
+  const [cargando, setCargando] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    async function cargar() {
+      setCargando(true);
+      try {
+        const res = await fetch("/carta.json");
+
+        if (!res.ok) {
+          setError(true);
+        } else {
+          setProductos(await res.json());
+        }
+      } catch {
+        setError(true);
+      }
+
+      setCargando(false);
+    }
+
+    cargar();
+  }, []);
+
   function anadirAlPedido(producto) {
     const nuevaLinea = {
       id: Date.now(),
@@ -109,6 +128,11 @@ function App() {
     const listaNueva = pedido.filter((linea) => linea.id !== id);
 
     setPedido(listaNueva);
+  }
+
+  if (cargando) return <p>Cargando...</p>;
+  if (error) {
+    return <p>No se ha podido cargar la carta</p>;
   }
 
   return (
