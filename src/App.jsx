@@ -81,6 +81,7 @@ function CampoControlado({ setCliente }) {
         <input placeholder="Nombre" value={nombre} onChange={(e) => setNombre(e.target.value)} /><br />
         <section>
           <textarea placeholder="Nota" value={nota} onChange={(e) => setNota(e.target.value)} /><br />
+          <p>Caracteres: {nota.length}</p>
         </section>
         <button type="submit">Enviar</button>
       </form>
@@ -131,7 +132,9 @@ function App() {
       </div>
       <hr />
       <CampoControlado setCliente={setCliente} />
-
+      <div>
+        {cliente && <p>Usted {cliente},  a realizado el pedido: </p>}
+      </div>
       <hr />
 
       <Pedido pedido={pedido} quitarLinea={quitarLinea} />
