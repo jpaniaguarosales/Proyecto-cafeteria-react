@@ -53,7 +53,7 @@ function Pedido( {pedido, quitarLinea} ) {
       <ul>
         {pedido.map((linea) => (
           <li key={linea.id}>
-            {linea.nombre} - {linea.precio}{" "}
+            {linea.nombre} : {linea.precio} €{" "}
             <button onClick={() => quitarLinea(linea.id)}>Quitar</button>
 
           </li>
