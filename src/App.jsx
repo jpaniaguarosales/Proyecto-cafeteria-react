@@ -63,7 +63,7 @@ function Pedido({ pedido, quitarLinea }) {
   );
 }
 
-function CampoControlado() {
+function CampoControlado({ setCliente }) {
   const [nombre, setNombre] = useState("");
   const [nota, setNota] = useState("");
   return (
@@ -71,11 +71,13 @@ function CampoControlado() {
       <h2>Formulario</h2>
       <form onSubmit={(e) => {
         e.preventDefault();
-        if (nombre.trim() !== "" && nota.trim() !== "") {
-          setNombre(nombre);
-          setNota(nota);
+        const nomLimpio = nombre.trim();
+        if (nomLimpio !== "") {
+          setCliente(nomLimpio);
+
         }
-      }}>
+      }
+      }>
         <input placeholder="Nombre" value={nombre} onChange={(e) => setNombre(e.target.value)} /><br />
         <section>
           <textarea placeholder="Nota" value={nota} onChange={(e) => setNota(e.target.value)} /><br />
@@ -90,6 +92,7 @@ function CampoControlado() {
 function App() {
   // Estado del pedidoi (vive aquí porque App es padre de Producto y Pedido)
   const [pedido, setPedido] = useState([]);
+  const [cliente, setCliente] = useState("");
 
   function anadirAlPedido(producto) {
     const nuevaLinea = {
@@ -127,9 +130,10 @@ function App() {
 
       </div>
       <hr />
-      <CampoControlado />
+      <CampoControlado setCliente={setCliente} />
 
       <hr />
+
       <Pedido pedido={pedido} quitarLinea={quitarLinea} />
 
     </>
