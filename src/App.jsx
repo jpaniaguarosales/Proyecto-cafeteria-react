@@ -21,7 +21,7 @@ const productos = [
 ];
 
 function Oferta() {
-  const [visible, setVisible] = useState(false); 
+  const [visible, setVisible] = useState(false);
 
   return (
     <div>
@@ -35,7 +35,7 @@ function Oferta() {
   );
 }
 
-function Producto( {nombre, precio, descripcion, anadirAlPedido}) {
+function Producto({ nombre, precio, descripcion, anadirAlPedido }) {
   return (
     <div>
       <h3>{nombre}</h3>
@@ -46,7 +46,7 @@ function Producto( {nombre, precio, descripcion, anadirAlPedido}) {
   );
 }
 
-function Pedido( {pedido, quitarLinea} ) {
+function Pedido({ pedido, quitarLinea }) {
   return (
     <div>
       <h2>Pedido</h2>
@@ -63,6 +63,29 @@ function Pedido( {pedido, quitarLinea} ) {
   );
 }
 
+function CampoControlado() {
+  const [nombre, setNombre] = useState("");
+  const [nota, setNota] = useState("");
+  return (
+    <div>
+      <h2>Formulario</h2>
+      <form onSubmit={(e) => {
+        e.preventDefault();
+        if (nombre.trim() !== "" && nota.trim() !== "") {
+          setNombre(nombre);
+          setNota(nota);
+        }
+      }}>
+        <input placeholder="Nombre" value={nombre} onChange={(e) => setNombre(e.target.value)} /><br />
+        <section>
+          <textarea placeholder="Nota" value={nota} onChange={(e) => setNota(e.target.value)} /><br />
+        </section>
+        <button type="submit">Enviar</button>
+      </form>
+    </div >
+  )
+}
+
 
 function App() {
   // Estado del pedidoi (vive aquí porque App es padre de Producto y Pedido)
@@ -70,18 +93,18 @@ function App() {
 
   function anadirAlPedido(producto) {
     const nuevaLinea = {
-      id: Date.now(), 
-      nombre: producto.nombre, 
+      id: Date.now(),
+      nombre: producto.nombre,
       precio: producto.precio,
-    }; 
+    };
 
-    setPedido([...pedido, nuevaLinea]); 
+    setPedido([...pedido, nuevaLinea]);
   }
 
   function quitarLinea(id) {
-    const listaNueva = pedido.filter((linea) => linea.id !== id); 
+    const listaNueva = pedido.filter((linea) => linea.id !== id);
 
-    setPedido(listaNueva); 
+    setPedido(listaNueva);
   }
 
   return (
@@ -95,16 +118,19 @@ function App() {
         <h2>La carta</h2>
         {productos.map((p) => (
           <Producto key={p.id}
-          nombre={p.nombre}
-          precio={p.precio}
-          descripcion={p.descripcion}
-          anadirAlPedido={() => anadirAlPedido(p)}
+            nombre={p.nombre}
+            precio={p.precio}
+            descripcion={p.descripcion}
+            anadirAlPedido={() => anadirAlPedido(p)}
           />
         ))}
 
       </div>
       <hr />
-      <Pedido pedido={pedido} quitarLinea={quitarLinea} /> 
+      <CampoControlado />
+
+      <hr />
+      <Pedido pedido={pedido} quitarLinea={quitarLinea} />
 
     </>
   );

@@ -140,3 +140,58 @@ li button {
 li button:hover {
   background: #b91c1c;
 }
+
+/* Formulario */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Quitamos el espacio extra que generan los <br /> */
+form br {
+  display: none;
+}
+
+/* Campos de texto (Input y Textarea) */
+form input,
+form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: #1f2937;
+  background: #f9fafb;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+/* Altura y comportamiento del Textarea */
+form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+/* Efecto al hacer clic dentro de los campos */
+form input:focus,
+form textarea:focus {
+  background: #ffffff;
+  border-color: #6b4f3a;
+  box-shadow: 0 0 0 3px rgba(107, 79, 58, 0.15);
+}
+
+/* Color del texto de ayuda (placeholder) */
+form input::placeholder,
+form textarea::placeholder {
+  color: #9ca3af;
+}
+
+/* Ajuste del botón Enviar */
+form button[type="submit"] {
+  align-self: flex-start; /* O cámbialo a "width: 100%;" si lo prefieres ancho */
+  padding: 10px 24px;
+  margin-top: 4px;
+}
