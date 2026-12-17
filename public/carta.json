@@ -1,0 +1,12 @@
+[
+    { "id": 1, "nombre": "Café solo", "precio": 1.2, "descripcion": "Un café solo."
+    },
+    { "id": 2, "nombre": "Cortado", "precio": 1.4, "descripcion": "Un cortado."
+    },
+    { "id": 3, "nombre": "Té", "precio": 1.5, "descripcion": "Un té."
+    },
+    { "id": 4, "nombre": "Tostada", "precio": 2, "descripcion": "El avocado-toast de toda la vida."
+    },
+    { "id": 5, "nombre": "Zumo de naranja", "precio": 2.2, "descripcion": "Vitaminas a precio desorbitado."
+    }
+]
