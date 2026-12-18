@@ -59,11 +59,14 @@ function Pedido({ pedido, quitarLinea }) {
         }
         )}
       </ul>
-      <div>
-        {pedido.length < 0 && (
+
+      {pedido.length > 0 && (
+        <div>
           <p>Total pedido: {Number(contador).toLocaleString()} €</p>
-        )}
-      </div>
+          <button>Mostrar</button>
+        </div>
+      )}
+
     </div>
   );
 }
@@ -152,29 +155,32 @@ function App() {
       <Cabecera nombre="Balmaseda" />
 
       <Oferta />
-      <hr />
+      <main>
 
-      <div>
-        <h2>La carta</h2>
-        {productos.map((p) => (
-          <Producto key={p.id}
-            nombre={p.nombre}
-            precio={p.precio}
-            descripcion={p.descripcion}
-            anadirAlPedido={() => anadirAlPedido(p)}
-          />
-        ))}
+        <section>
+          <h2>La carta</h2>
+          <div>
+            {productos.map((p) => (
+              <Producto key={p.id}
+                nombre={p.nombre}
+                precio={p.precio}
+                descripcion={p.descripcion}
+                anadirAlPedido={() => anadirAlPedido(p)}
+              />
+            ))}
 
-      </div>
-      <hr />
-      <CampoControlado setCliente={setCliente} />
-      <div>
-        {cliente && <p>Usted {cliente},  a realizado el pedido: </p>}
-      </div>
-      <hr />
+          </div>
+        </section>
+        <aside>
+          <CampoControlado setCliente={setCliente} />
+          
+            {cliente && <p>Usted {cliente},  a realizado el pedido: </p>}
+          
+          <hr />
 
-      <Pedido pedido={pedido} quitarLinea={quitarLinea} />
-
+          <Pedido pedido={pedido} quitarLinea={quitarLinea} />
+        </aside>
+      </main>
     </>
   );
 }

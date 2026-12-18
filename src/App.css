@@ -1,48 +1,97 @@
-/* Fondo suave y centrado limpio */
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  padding: 30px 15px;
+  padding: 24px 16px;
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
   min-height: 100vh;
   color: #1f2937;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
 }
 
 #root {
   width: 100%;
-  max-width: 680px;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 /* Cabecera (Balmaseda) */
 header {
   text-align: center;
-  margin-bottom: 20px;
 }
 
-/* Bloques principales (Oferta, La carta, Pedido) convertidos en tarjetas */
-#root > div {
+/* Layout principal con Flexbox (2 columnas) */
+main {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+/* Columna izquierda (La carta) */
+main > section {
+  flex: 2;
+  min-width: 0;
+}
+
+/* Columna derecha (Formulario + Pedido) */
+main > aside {
+  flex: 1;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: sticky;
+  top: 20px;
+}
+
+/* Cualquier bloque principal se convierte en tarjeta automáticamente */
+#root > div,
+main > section,
+main > aside > div {
   background: #ffffff;
   border-radius: 16px;
-  padding: 24px 28px;
-  margin-bottom: 24px;
+  padding: 22px 24px;
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
   border: 1px solid #e5e7eb;
 }
 
-/* Sub-tarjetas internas (cada Producto dentro de la carta) */
-#root > div > div {
+/* Oferta en una sola línea flexible */
+#root > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px;
+}
+
+/* Productos de la carta en cuadrícula Flexbox */
+main > section > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Cada tarjeta de Producto */
+main > section > div > div {
+  flex: 1 1 calc(50% - 16px);
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   background: #f9fafb;
   border-left: 4px solid #6b4f3a;
   border-radius: 10px;
   padding: 14px 18px;
-  margin-bottom: 14px;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-#root > div > div:hover {
+main > section > div > div:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
@@ -53,16 +102,14 @@ h1 {
   color: #3e2723;
   border-bottom: 3px solid #a1887f;
   padding-bottom: 8px;
-  margin-top: 0;
-  margin-bottom: 12px;
+  margin: 0;
   display: inline-block;
 }
 
 h2 {
   font-size: 1.25rem;
   color: #4e342e;
-  margin-top: 0;
-  margin-bottom: 16px;
+  margin: 0 0 16px 0;
 }
 
 h3 {
@@ -76,15 +123,7 @@ p {
   color: #4b5563;
 }
 
-/* Separadores */
-hr {
-  border: none;
-  height: 1px;
-  background: #d1d5db;
-  margin: 18px 0;
-}
-
-/* Botones principales (Mostrar oferta y Pedir) */
+/* Botones principales */
 button {
   background: #6b4f3a;
   color: #ffffff;
@@ -95,6 +134,7 @@ button {
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
+  align-self: flex-start;
   transition: background 0.2s ease, transform 0.1s ease;
 }
 
@@ -106,30 +146,28 @@ button:active {
   transform: scale(0.97);
 }
 
-/* Lista del pedido: todas las líneas exactamente iguales */
+/* Lista del pedido */
 ul {
   list-style: none;
   padding: 0;
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 li {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: 100%;
-  box-sizing: border-box;
   background: #f9fafb;
   border: 1px solid #d1d5db;
-  padding: 12px 16px;
-  margin-bottom: 10px;
+  padding: 10px 14px;
   border-radius: 8px;
   font-size: 0.95rem;
   font-weight: 500;
-  color: #1f2937;
 }
 
-/* Botón "Quitar" dentro de la lista */
 li button {
   background: #dc2626;
   padding: 6px 14px;
@@ -148,16 +186,13 @@ form {
   gap: 12px;
 }
 
-/* Quitamos el espacio extra que generan los <br /> */
 form br {
   display: none;
 }
 
-/* Campos de texto (Input y Textarea) */
 form input,
 form textarea {
   width: 100%;
-  box-sizing: border-box;
   padding: 12px 14px;
   font-family: inherit;
   font-size: 0.95rem;
@@ -169,13 +204,11 @@ form textarea {
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
-/* Altura y comportamiento del Textarea */
 form textarea {
   min-height: 90px;
   resize: vertical;
 }
 
-/* Efecto al hacer clic dentro de los campos */
 form input:focus,
 form textarea:focus {
   background: #ffffff;
@@ -183,15 +216,24 @@ form textarea:focus {
   box-shadow: 0 0 0 3px rgba(107, 79, 58, 0.15);
 }
 
-/* Color del texto de ayuda (placeholder) */
 form input::placeholder,
 form textarea::placeholder {
   color: #9ca3af;
 }
 
-/* Ajuste del botón Enviar */
-form button[type="submit"] {
-  align-self: flex-start; /* O cámbialo a "width: 100%;" si lo prefieres ancho */
-  padding: 10px 24px;
-  margin-top: 4px;
+/* Responsive: en móvil se apila en 1 columna */
+@media (max-width: 820px) {
+  main {
+    flex-direction: column;
+  }
+
+  main > section,
+  main > aside {
+    width: 100%;
+    position: static;
+  }
+
+  main > section > div > div {
+    flex: 1 1 100%;
+  }
 }
