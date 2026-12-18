@@ -40,18 +40,30 @@ function Producto({ nombre, precio, descripcion, anadirAlPedido }) {
 }
 
 function Pedido({ pedido, quitarLinea }) {
+  let contador = 0;
+
   return (
     <div>
       <h2>Pedido</h2>
       <ul>
-        {pedido.map((linea) => (
-          <li key={linea.id}>
-            {linea.nombre} : {linea.precio} €{" "}
-            <button onClick={() => quitarLinea(linea.id)}>Quitar</button>
+        {pedido.map((linea) => {
+          contador += linea.precio;
+          return (
+            <li key={linea.id}>
+              {linea.nombre} : {linea.precio} €{" "}
+              <button onClick={() => quitarLinea(linea.id)}>Quitar</button>
 
-          </li>
-        ))}
+            </li>
+
+          )
+        }
+        )}
       </ul>
+      <div>
+        {pedido.length < 0 && (
+          <p>Total pedido: {Number(contador).toLocaleString()} €</p>
+        )}
+      </div>
     </div>
   );
 }
